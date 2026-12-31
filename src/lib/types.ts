@@ -9,7 +9,7 @@ export interface CurrentWeather {
   temperature: number;
   humidity: number;
   wind_speed: number;
-  wind_direction: number;
+  wind_direction: number | null; // null cand sursele se contrazic
   precipitation: number;
   condition: string;
   condition_icon: string;

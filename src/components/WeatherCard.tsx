@@ -90,7 +90,8 @@ export default function WeatherCard({
               <span>💨</span>
               <span className="tabular-nums">
                 {current.wind_speed} km/h{" "}
-                {getWindDirection(current.wind_direction)}
+                {current.wind_direction !== null &&
+                  getWindDirection(current.wind_direction)}
               </span>
             </div>
             {current.precipitation > 0 && (

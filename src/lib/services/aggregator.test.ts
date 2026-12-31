@@ -223,12 +223,21 @@ describe("circularMean", () => {
     expect(circularMean({ a: 300, b: 340 }, egal)).toBe(320);
   });
 
-  it("directii opuse: pastreaza prima sursa", () => {
-    expect(circularMean({ a: 90, b: 270 }, egal)).toBe(90);
+  it("nu inventeaza o directie cand doua surse sunt aproape opuse", () => {
+    expect(circularMean({ a: 90, b: 270 }, egal)).toBeNull();
+    expect(circularMean({ a: 190, b: 5 }, { a: 100, b: 89 })).toBeNull();
   });
 
-  it("returneaza 0 fara surse", () => {
-    expect(circularMean({}, {})).toBe(0);
+  it("urmeaza majoritatea cand o singura sursa se contrazice", () => {
+    const rezultat = circularMean({ a: 184, b: 186, c: 190, d: 10 }, {
+      a: 84, b: 97, c: 84, d: 100,
+    });
+    expect(rezultat).toBeGreaterThan(175);
+    expect(rezultat).toBeLessThan(190);
+  });
+
+  it("returneaza null fara surse", () => {
+    expect(circularMean({}, {})).toBeNull();
   });
 });
 

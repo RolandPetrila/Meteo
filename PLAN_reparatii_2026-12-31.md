@@ -48,3 +48,4 @@
 - 2026-12-31: service worker — cel vechi ținea aplicația pe versiunea veche la nesfârșit; cel nou aduce fiecare publicare de la prima deschidere și merge fără internet. Trecerea de la cel vechi la cel nou nu e imediată: la test, 4 deschideri rapide au mai arătat versiunea veche.
 - 2026-12-31: previzualizare Vercel — Open-Meteo și ECMWF au răspuns 429 (limită zilnică) și intrau în medie ca 0°C; reparat, 64/64 teste.
 - 2026-12-31: previzualizare Vercel — Gemini răspunde 402 RESOURCE_EXHAUSTED: cheia nu mai are credit. Codul merge local cu altă cheie.
+- 2026-12-31: previzualizare Vercel, 2 surse cu vânt din direcții opuse → medie fără sens (332°); direcția se ascunde când sursele se contrazic. 65/65 teste.

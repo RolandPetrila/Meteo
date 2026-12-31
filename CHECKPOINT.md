@@ -34,9 +34,9 @@ Next.js 14 (App Router) · TypeScript · Tailwind · React 18 · Recharts (grafi
 - [x] Date vechi la prima deschidere dupa pauza: rezolvat; ecranul arata varsta reala a datelor
 - [x] Service worker v2: aplicatia instalata primeste versiunile noi
 - [x] Widget rapid: temperatura + conditia in antetul fix
-- [x] Vant: medie circulara + directia afisata pe card
+- [x] Vant: medie circulara + directia afisata pe card (ascunsa cand sursele se contrazic)
 - [x] Sursa care raspunde cu eroare e exclusa din medie (inainte intra ca 0°C / 0% / senin)
-- [x] 64 teste, 4 fisiere
+- [x] 65 teste, 4 fisiere
 
 **De facut inainte ca rezumatul AI sa mearga:** cheia `GOOGLE_API_KEY` de pe Vercel nu mai are credit (HTTP 402, confirmat in logul de previzualizare). Trebuie inlocuita in setarile Vercel.
 

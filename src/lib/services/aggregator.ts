@@ -133,11 +133,14 @@ export function weightedAverage(
  * Media ponderata a unor directii in grade (0-360), prin vectori sin/cos.
  * Media aritmetica e gresita la unghiuri: intre 350° si 10° ar da 180° (sud)
  * in loc de 0° (nord).
+ *
+ * Returneaza null cand sursele se contrazic: directiile opuse se anuleaza, iar
+ * restul ar fi o directie pe care nu o indica nicio sursa.
  */
 export function circularMean(
   degrees: Record<string, number>,
   confidence: Record<string, number>,
-): number {
+): number | null {
   let x = 0;
   let y = 0;
   let totalWeight = 0;
@@ -148,11 +151,9 @@ export function circularMean(
     y += Math.sin(rad) * w;
     totalWeight += w;
   }
-  if (totalWeight === 0) return 0;
-  // Directii opuse care se anuleaza: media nu are sens, ramane prima sursa
-  if (Math.hypot(x, y) / totalWeight < 0.01) {
-    return Object.values(degrees)[0];
-  }
+  // 1 = toate indica la fel, 0 = se anuleaza complet. La 0.3 trece o majoritate
+  // de 3 surse contra 1, dar nu doua surse opuse.
+  if (totalWeight === 0 || Math.hypot(x, y) / totalWeight < 0.3) return null;
   return (Math.round((Math.atan2(y, x) * 180) / Math.PI) + 360) % 360;
 }
 

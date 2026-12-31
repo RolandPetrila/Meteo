@@ -40,4 +40,4 @@ Local, fără `OPENWEATHER_API_KEY` și `WEATHERAPI_KEY`, merg doar Open-Meteo �
 - **Modelele Gemini se retrag periodic.** Dacă rezumatul arată ca „Cer noros, 10°C. Umiditate 67%, vânt 27 km/h.”, e textul-șablon: caută `Gemini` în logurile Vercel. Modelul se schimbă din variabila `GEMINI_MODEL`, fără cod.
 - **O sursă care eșuează trebuie să arunce eroare** (`fetchSourceJson`), nu să întoarcă valori implicite: 0 ar intra în medie ca temperatură reală.
 - **Open-Meteo și ECMWF** refuză uneori cererile de pe Vercel cu 429 (limita zilnică); motivul apare în log ca `Sursa …`.
-- **Direcția vântului** se mediază cu `circularMean`; media aritmetică e greșită la unghiuri.
+- **Direcția vântului** se mediază cu `circularMean`; media aritmetică e greșită la unghiuri. `null` înseamnă că sursele se contrazic și direcția nu se afișează.
