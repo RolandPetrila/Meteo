@@ -3,8 +3,10 @@ import {
   CurrentData,
   HourlyData,
   DailyData,
+  fetchSourceJson,
   getConditionIcon,
   getDayNameRo,
+  requireTemperature,
 } from "./base";
 
 const BASE_URL = "https://api.openweathermap.org/data/2.5";
@@ -44,15 +46,14 @@ export class OpenWeatherSource implements WeatherSource {
       appid: this.apiKey,
     });
 
-    const resp = await fetch(`${BASE_URL}/weather?${params}`, {
-      signal: AbortSignal.timeout(TIMEOUT),
-    });
-    const data = await resp.json();
-    if (data.cod && data.cod !== 200) throw new Error(data.message);
+    const data = await fetchSourceJson(
+      `${BASE_URL}/weather?${params}`,
+      TIMEOUT,
+    );
 
     const condition = mapCondition(data.weather);
     return {
-      temperature: data.main?.temp ?? 0,
+      temperature: requireTemperature(data.main?.temp),
       humidity: data.main?.humidity ?? 0,
       wind_speed: Math.round((data.wind?.speed ?? 0) * 3.6 * 10) / 10,
       wind_direction: data.wind?.deg ?? 0,
@@ -72,10 +73,10 @@ export class OpenWeatherSource implements WeatherSource {
       appid: this.apiKey,
     });
 
-    const resp = await fetch(`${BASE_URL}/forecast?${params}`, {
-      signal: AbortSignal.timeout(TIMEOUT),
-    });
-    const data = await resp.json();
+    const data = await fetchSourceJson(
+      `${BASE_URL}/forecast?${params}`,
+      TIMEOUT,
+    );
 
     return (data.list || [])
       .slice(0, 8)
@@ -113,10 +114,10 @@ export class OpenWeatherSource implements WeatherSource {
       appid: this.apiKey,
     });
 
-    const resp = await fetch(`${BASE_URL}/forecast?${params}`, {
-      signal: AbortSignal.timeout(TIMEOUT),
-    });
-    const data = await resp.json();
+    const data = await fetchSourceJson(
+      `${BASE_URL}/forecast?${params}`,
+      TIMEOUT,
+    );
 
     const days: Record<string, Array<Record<string, unknown>>> = {};
     for (const item of data.list || []) {

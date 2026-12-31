@@ -3,6 +3,7 @@ import {
   CurrentData,
   HourlyData,
   DailyData,
+  fetchSourceJson,
   getConditionIcon,
   getDayNameRo,
 } from "./base";
@@ -80,11 +81,10 @@ export class WeatherAPISource implements WeatherSource {
       aqi: "no",
     });
 
-    const resp = await fetch(`${BASE_URL}/current.json?${params}`, {
-      signal: AbortSignal.timeout(TIMEOUT),
-    });
-    const data = await resp.json();
-    if (data.error) throw new Error(data.error.message);
+    const data = await fetchSourceJson(
+      `${BASE_URL}/current.json?${params}`,
+      TIMEOUT,
+    );
 
     const current = data.current;
     const condition = mapCondition(current.condition.text);
@@ -109,10 +109,10 @@ export class WeatherAPISource implements WeatherSource {
       aqi: "no",
     });
 
-    const resp = await fetch(`${BASE_URL}/forecast.json?${params}`, {
-      signal: AbortSignal.timeout(TIMEOUT),
-    });
-    const data = await resp.json();
+    const data = await fetchSourceJson(
+      `${BASE_URL}/forecast.json?${params}`,
+      TIMEOUT,
+    );
 
     const results: HourlyData[] = [];
     for (const day of data.forecast?.forecastday || []) {
@@ -145,10 +145,10 @@ export class WeatherAPISource implements WeatherSource {
       aqi: "no",
     });
 
-    const resp = await fetch(`${BASE_URL}/forecast.json?${params}`, {
-      signal: AbortSignal.timeout(TIMEOUT),
-    });
-    const data = await resp.json();
+    const data = await fetchSourceJson(
+      `${BASE_URL}/forecast.json?${params}`,
+      TIMEOUT,
+    );
 
     return (data.forecast?.forecastday || []).map(
       (day: Record<string, unknown>) => {

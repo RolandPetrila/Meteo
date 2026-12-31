@@ -40,7 +40,10 @@ async function fetchWithTiming(
       elapsed: Date.now() - start,
       ok: true,
     };
-  } catch {
+  } catch (error) {
+    console.error(
+      `Sursa ${source.name} (${method}): ${(error as Error).message}`,
+    );
     return {
       name: source.name,
       data: null,

@@ -4,8 +4,10 @@ import {
   HourlyData,
   DailyData,
   wmoToCondition,
+  fetchSourceJson,
   getConditionIcon,
   getDayNameRo,
+  requireTemperature,
 } from "./base";
 
 const BASE_URL = "https://api.open-meteo.com/v1/ecmwf";
@@ -25,10 +27,7 @@ export class ECMWFSource implements WeatherSource {
       forecast_hours: "3",
     });
 
-    const resp = await fetch(`${BASE_URL}?${params}`, {
-      signal: AbortSignal.timeout(TIMEOUT),
-    });
-    const data = await resp.json();
+    const data = await fetchSourceJson(`${BASE_URL}?${params}`, TIMEOUT);
     const hourly = data.hourly || {};
 
     // Gasim ora cea mai apropiata de acum
@@ -47,7 +46,7 @@ export class ECMWFSource implements WeatherSource {
     const condition = wmoToCondition(hourly.weather_code?.[idx] ?? 0);
 
     return {
-      temperature: hourly.temperature_2m?.[idx] ?? 0,
+      temperature: requireTemperature(hourly.temperature_2m?.[idx]),
       humidity: Math.round(hourly.relative_humidity_2m?.[idx] ?? 0),
       wind_speed: hourly.wind_speed_10m?.[idx] ?? 0,
       wind_direction: Math.round(hourly.wind_direction_10m?.[idx] ?? 0),
@@ -67,10 +66,7 @@ export class ECMWFSource implements WeatherSource {
       forecast_hours: "24",
     });
 
-    const resp = await fetch(`${BASE_URL}?${params}`, {
-      signal: AbortSignal.timeout(TIMEOUT),
-    });
-    const data = await resp.json();
+    const data = await fetchSourceJson(`${BASE_URL}?${params}`, TIMEOUT);
     const hourly = data.hourly || {};
     const times: string[] = hourly.time || [];
 
@@ -95,10 +91,7 @@ export class ECMWFSource implements WeatherSource {
       forecast_days: "10",
     });
 
-    const resp = await fetch(`${BASE_URL}?${params}`, {
-      signal: AbortSignal.timeout(TIMEOUT),
-    });
-    const data = await resp.json();
+    const data = await fetchSourceJson(`${BASE_URL}?${params}`, TIMEOUT);
     const daily = data.daily || {};
     const dates: string[] = daily.time || [];
 

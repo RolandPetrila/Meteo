@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import {
   aggregateCurrent,
   circularMean,
@@ -233,7 +233,56 @@ describe("circularMean", () => {
 });
 
 describe("aggregateCurrent", () => {
-  afterEach(() => vi.unstubAllGlobals());
+  beforeEach(() => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubEnv("OPENWEATHER_API_KEY", "");
+    vi.stubEnv("WEATHERAPI_KEY", "");
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
+
+  it("exclude sursa care raspunde cu eroare, nu o socoteste cu 0°C", async () => {
+    vi.stubEnv("OPENWEATHER_API_KEY", "cheie-de-test");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) =>
+        url.includes("openweathermap")
+          ? Response.json({
+              main: { temp: 11, humidity: 70 },
+              wind: { speed: 5, deg: 180 },
+              weather: [{ main: "Clouds" }],
+            })
+          : Response.json(
+              { error: true, reason: "Daily API request limit exceeded." },
+              { status: 429 },
+            ),
+      ),
+    );
+    const { current, comparison } = await aggregateCurrent(46.194, 21.233);
+    expect(current.temperature).toBe(11);
+    expect(current.humidity).toBe(70);
+    const openMeteo = comparison.find((c) => c.source === "open_meteo");
+    expect(openMeteo?.available).toBe(false);
+    expect(openMeteo?.temperature).toBeNull();
+  });
+
+  it("exclude sursa care raspunde 200, dar fara temperatura", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) =>
+        url.includes("/ecmwf")
+          ? Response.json({
+              hourly: { time: ["2026-12-31T22:00"], temperature_2m: [9.5] },
+            })
+          : Response.json({ current: {} }),
+      ),
+    );
+    const { current } = await aggregateCurrent(46.194, 21.233);
+    expect(current.temperature).toBe(9.5);
+  });
 
   it("arunca eroare cand nicio sursa nu raspunde, in loc de 0°C", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));

@@ -4,8 +4,10 @@ import {
   HourlyData,
   DailyData,
   wmoToCondition,
+  fetchSourceJson,
   getConditionIcon,
   getDayNameRo,
+  requireTemperature,
 } from "./base";
 
 const BASE_URL = "https://api.open-meteo.com/v1/forecast";
@@ -23,15 +25,12 @@ export class OpenMeteoSource implements WeatherSource {
       timezone: "Europe/Bucharest",
     });
 
-    const resp = await fetch(`${BASE_URL}?${params}`, {
-      signal: AbortSignal.timeout(TIMEOUT),
-    });
-    const data = await resp.json();
+    const data = await fetchSourceJson(`${BASE_URL}?${params}`, TIMEOUT);
     const current = data.current;
     const condition = wmoToCondition(current?.weather_code ?? 0);
 
     return {
-      temperature: current?.temperature_2m ?? 0,
+      temperature: requireTemperature(current?.temperature_2m),
       humidity: Math.round(current?.relative_humidity_2m ?? 0),
       wind_speed: current?.wind_speed_10m ?? 0,
       wind_direction: Math.round(current?.wind_direction_10m ?? 0),
@@ -51,10 +50,7 @@ export class OpenMeteoSource implements WeatherSource {
       forecast_days: "7",
     });
 
-    const resp = await fetch(`${BASE_URL}?${params}`, {
-      signal: AbortSignal.timeout(TIMEOUT),
-    });
-    const data = await resp.json();
+    const data = await fetchSourceJson(`${BASE_URL}?${params}`, TIMEOUT);
     const hourly = data.hourly || {};
     const times: string[] = hourly.time || [];
 
@@ -83,10 +79,7 @@ export class OpenMeteoSource implements WeatherSource {
       forecast_days: "10",
     });
 
-    const resp = await fetch(`${BASE_URL}?${params}`, {
-      signal: AbortSignal.timeout(TIMEOUT),
-    });
-    const data = await resp.json();
+    const data = await fetchSourceJson(`${BASE_URL}?${params}`, TIMEOUT);
     const daily = data.daily || {};
     const hourly = data.hourly || {};
     const dates: string[] = daily.time || [];

@@ -79,6 +79,29 @@ export function getDayNameRo(dateStr: string): string {
   return DAY_NAMES_RO[dt.getDay()];
 }
 
+/**
+ * Citeste JSON de la o sursa meteo si arunca eroare daca raspunsul e esuat.
+ * Fara verificare, un raspuns de eroare (ex. limita de cereri depasita) nu are
+ * campurile asteptate, iar valorile implicite l-ar baga in medie ca 0°C.
+ */
+export async function fetchSourceJson(url: string, timeoutMs: number) {
+  const resp = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+  const data = await resp.json().catch(() => null);
+  if (!resp.ok || !data || data.error) {
+    const reason = data?.reason ?? data?.error?.message ?? data?.message ?? "";
+    throw new Error(`HTTP ${resp.status} ${reason}`.trim());
+  }
+  return data;
+}
+
+/** Arunca eroare daca temperatura lipseste, ca sursa sa nu fie socotita cu 0°C. */
+export function requireTemperature(value: unknown): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    throw new Error("raspuns fara temperatura");
+  }
+  return value;
+}
+
 export interface CurrentData {
   temperature: number;
   humidity: number;
