@@ -16,6 +16,8 @@
 - [x] Ecranul arată vârsta reală a datelor (`fetched_at`), nu ora încărcării
 - [x] Reîmprospătare când aplicația revine din fundal cu date mai vechi de 15 minute
 - [x] Dacă nicio sursă nu răspunde: eroare, nu „0°C”
+- [x] Sursa care răspunde cu eroare e exclusă din medie, nu socotită cu 0°C (găsit la testul pe Vercel)
+- [ ] Cheia Gemini de pe Vercel: fără credit (402) — se schimbă doar cu acord
 - [x] Service worker: aplicația instalată pe telefon primește versiunile noi
 
 ## 2. Documentare
@@ -34,7 +36,7 @@
 
 - [x] Teste Vitest, verificare de tipuri, build de producție
 - [x] Test în browser la 360 px și 320 px, temă deschisă și închisă
-- [ ] Test pe versiunea de previzualizare Vercel
+- [x] Test pe versiunea de previzualizare Vercel
 - [ ] Publicare pe `main` — doar după acord
 
 ## Jurnal
@@ -44,3 +46,5 @@
 - 2026-12-31: 62/62 teste, tipuri fără erori, build reușit.
 - 2026-12-31: ceas simulat (+16 min, +10 ore) — prima deschidere primește date noi de fiecare dată.
 - 2026-12-31: service worker — cel vechi ținea aplicația pe versiunea veche la nesfârșit; cel nou trece pe versiunea nouă și merge fără internet.
+- 2026-12-31: previzualizare Vercel — Open-Meteo și ECMWF au răspuns 429 (limită zilnică) și intrau în medie ca 0°C; reparat, 64/64 teste.
+- 2026-12-31: previzualizare Vercel — Gemini răspunde 402 RESOURCE_EXHAUSTED: cheia nu mai are credit. Codul merge local cu altă cheie.

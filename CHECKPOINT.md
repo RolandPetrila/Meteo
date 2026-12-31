@@ -35,7 +35,10 @@ Next.js 14 (App Router) · TypeScript · Tailwind · React 18 · Recharts (grafi
 - [x] Service worker v2: aplicatia instalata primeste versiunile noi
 - [x] Widget rapid: temperatura + conditia in antetul fix
 - [x] Vant: medie circulara + directia afisata pe card
-- [x] 62 teste, 4 fisiere
+- [x] Sursa care raspunde cu eroare e exclusa din medie (inainte intra ca 0°C / 0% / senin)
+- [x] 64 teste, 4 fisiere
+
+**De facut inainte ca rezumatul AI sa mearga:** cheia `GOOGLE_API_KEY` de pe Vercel nu mai are credit (HTTP 402, confirmat in logul de previzualizare). Trebuie inlocuita in setarile Vercel.
 
 ## Componente (src/components)
 
@@ -68,7 +71,7 @@ tabs/: HourlyTab · SevenDayTab · ComparisonTab · MapTab · MapContent · Temp
 - [ ] **DECIZIE SECURITATE:** upgrade Next 14 → 15/16 pentru advisory-urile de framework (necesita si React 19, retestare PWA/recharts/leaflet) SAU ramanere pe 14 cu risc acceptat
 - [ ] Notificari meteo push (furtuna/ploaie) — cer o decizie: unde se tin abonarile si cine verifica periodic vremea
 - [ ] **Alerte gresite:** `WeatherAlert.tsx` ia primele 6/12 ore din lista, care incepe la 00:00, nu de la ora curenta. La fel graficul „urmatoarele 24h”
-- [ ] Adaptoarele Open-Meteo/ECMWF nu verifica raspunsul de eroare: campurile lipsa devin 0°C si intra in medie
+- [ ] Open-Meteo si ECMWF refuza uneori cererile de pe Vercel (429, limita zilnica). Atunci raman 2 surse, iar prognoza e mai scurta
 - [x] ~~Design modern/aerisit~~ — FACUT
 - [x] ~~Zero teste automate~~ — FACUT (46 teste)
 - [x] ~~Dynamic import Recharts~~ — FACUT
