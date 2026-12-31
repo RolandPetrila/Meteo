@@ -46,7 +46,7 @@ export default function FavoritesDropdown({
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-1 text-left touch-manipulation"
+        className="flex items-center gap-1 max-w-full text-left touch-manipulation"
         aria-label="Locații salvate"
         aria-expanded={open}
       >
@@ -54,7 +54,7 @@ export default function FavoritesDropdown({
           {current.name}
         </h1>
         <svg
-          className={`w-4 h-4 text-gray-500 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`w-4 h-4 flex-shrink-0 text-gray-500 transition-transform ${open ? "rotate-180" : ""}`}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"

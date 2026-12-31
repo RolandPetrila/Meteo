@@ -76,6 +76,10 @@ interface CurrentInput {
   condition: string;
 }
 
+// Google retrage periodic modelele: cel vechi raspunde 404 si apare textul-sablon.
+// GEMINI_MODEL permite schimbarea lui din Vercel, fara modificare de cod.
+const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+
 /**
  * Genereaza summary cu Google Gemini Flash. Returneaza null la eroare/fara cheie.
  */
@@ -104,15 +108,19 @@ Folosește limba română. Tonul: prietenos, direct.`;
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 5000);
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+    const model = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
     const res = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey,
+      },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
           temperature: 0.7,
-          maxOutputTokens: 200,
+          maxOutputTokens: 400,
           responseMimeType: "application/json",
         },
       }),
@@ -120,7 +128,13 @@ Folosește limba română. Tonul: prietenos, direct.`;
     });
     clearTimeout(timeoutId);
 
-    if (!res.ok) return null;
+    if (!res.ok) {
+      const body = await res.json().catch(() => null);
+      console.error(
+        `Gemini ${model}: HTTP ${res.status} ${body?.error?.status ?? ""}`,
+      );
+      return null;
+    }
     const json = await res.json();
     const text: string | undefined =
       json.candidates?.[0]?.content?.parts?.[0]?.text;
@@ -162,9 +176,11 @@ Folosește limba română. Tonul: prietenos, direct.`;
         alert: fallback.alert,
       };
     } catch {
+      console.error(`Gemini ${model}: raspuns care nu e JSON valid`);
       return null;
     }
-  } catch {
+  } catch (error) {
+    console.error("Gemini: cererea a esuat:", (error as Error).name);
     return null;
   }
 }

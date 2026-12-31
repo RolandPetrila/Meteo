@@ -1,44 +1,18 @@
-// Cache in-memory simplu pentru Vercel serverless
-// Datele persista pe durata unui cold start (~5-15 min tipic)
-// TTL: 15 minute
+export const WEATHER_TTL_SECONDS = 15 * 60;
 
-interface CacheEntry {
-  data: unknown;
-  expiresAt: number;
-}
-
-const cache = new Map<string, CacheEntry>();
-const TTL = 15 * 60 * 1000; // 15 minute
-
-export function getCached<T>(
+/**
+ * Cheia de cache pentru o locatie, valabila doar in intervalul curent de 15 minute.
+ *
+ * `unstable_cache` cu `revalidate` returneaza datele expirate la prima cerere de
+ * dupa expirare si le innoieste abia in fundal. La o aplicatie deschisa rar, asta
+ * inseamna date vechi de ore. Cu intervalul in cheie, un interval nou nu gaseste
+ * nimic in cache, deci cererea asteapta datele proaspete.
+ */
+export function weatherCacheKey(
   lat: number,
   lon: number,
-  type: string = "full",
-): T | null {
-  const key = `${lat.toFixed(3)}:${lon.toFixed(3)}:${type}`;
-  const entry = cache.get(key);
-  if (!entry) return null;
-  if (Date.now() > entry.expiresAt) {
-    cache.delete(key);
-    return null;
-  }
-  return entry.data as T;
-}
-
-export function setCache(
-  lat: number,
-  lon: number,
-  data: unknown,
-  type: string = "full",
-): void {
-  const key = `${lat.toFixed(3)}:${lon.toFixed(3)}:${type}`;
-  cache.set(key, { data, expiresAt: Date.now() + TTL });
-
-  // Cleanup: sterge intrari expirate (max 50 in cache)
-  if (cache.size > 50) {
-    const now = Date.now();
-    for (const [k, v] of cache) {
-      if (now > v.expiresAt) cache.delete(k);
-    }
-  }
+  now: number = Date.now(),
+): string {
+  const slot = Math.floor(now / (WEATHER_TTL_SECONDS * 1000));
+  return `weather-${lat.toFixed(3)}-${lon.toFixed(3)}-${slot}`;
 }

@@ -1,5 +1,7 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import {
+  aggregateCurrent,
+  circularMean,
   calculateConfidence,
   calculateAgreement,
   weightedAverage,
@@ -195,5 +197,48 @@ describe("majorityCondition", () => {
       b: "noros",
     });
     expect(["senin", "noros"]).toContain(result);
+  });
+});
+
+describe("circularMean", () => {
+  const egal = { a: 100, b: 100, c: 100 };
+
+  it("trece corect peste nord (350° si 10° → 0°, nu 180°)", () => {
+    expect(circularMean({ a: 350, b: 10 }, egal)).toBe(0);
+  });
+
+  it("face media obisnuita departe de nord", () => {
+    expect(circularMean({ a: 80, b: 100 }, egal)).toBe(90);
+    expect(circularMean({ a: 200, b: 220, c: 210 }, egal)).toBe(210);
+  });
+
+  it("trage spre sursa cu incredere mai mare", () => {
+    const rezultat = circularMean({ a: 0, b: 90 }, { a: 100, b: 40 });
+    expect(rezultat).toBeGreaterThan(0);
+    expect(rezultat).toBeLessThan(45);
+  });
+
+  it("ramane in intervalul 0-359", () => {
+    expect(circularMean({ a: 360 }, egal)).toBe(0);
+    expect(circularMean({ a: 300, b: 340 }, egal)).toBe(320);
+  });
+
+  it("directii opuse: pastreaza prima sursa", () => {
+    expect(circularMean({ a: 90, b: 270 }, egal)).toBe(90);
+  });
+
+  it("returneaza 0 fara surse", () => {
+    expect(circularMean({}, {})).toBe(0);
+  });
+});
+
+describe("aggregateCurrent", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("arunca eroare cand nicio sursa nu raspunde, in loc de 0°C", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+    await expect(aggregateCurrent(46.194, 21.233)).rejects.toThrow(
+      "Nicio sursă",
+    );
   });
 });

@@ -71,6 +71,7 @@ export interface AISummary {
 export interface WeatherResponse {
   location: Location;
   timestamp: string;
+  fetched_at: string; // ISO, momentul in care sursele au fost interogate
   current: CurrentWeather;
   forecast_hourly: HourlyForecast[];
   forecast_7days: DailyForecast[];

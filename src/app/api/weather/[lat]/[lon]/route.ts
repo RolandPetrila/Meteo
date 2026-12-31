@@ -6,15 +6,21 @@ import {
   aggregateDaily,
 } from "@/lib/services/aggregator";
 import { generateSummary } from "@/lib/services/ai-summary";
+import { WEATHER_TTL_SECONDS, weatherCacheKey } from "@/lib/services/cache";
 import { validateCoords } from "@/lib/utils";
 import type { WeatherResponse } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30; // Vercel max 30s pe free tier
 
-const getAggregatedData = (lat: number, lon: number) => {
-  return unstable_cache(
+async function getAggregatedData(lat: number, lon: number) {
+  let cacheHit = true;
+
+  // Cheia contine intervalul de 15 minute (vezi weatherCacheKey): fara el,
+  // unstable_cache serveste intai datele expirate si abia apoi le innoieste.
+  const load = unstable_cache(
     async () => {
+      cacheHit = false;
       const [
         { current, comparison, agreement, avgConfidence },
         hourly,
@@ -24,6 +30,9 @@ const getAggregatedData = (lat: number, lon: number) => {
         aggregateHourly(lat, lon),
         aggregateDaily(lat, lon),
       ]);
+      const fetchedAt = new Date().toISOString();
+      // In cache, ca Gemini sa fie apelat o data pe interval, nu la fiecare cerere
+      const aiSummary = await generateSummary(current);
       return {
         current,
         comparison,
@@ -32,12 +41,17 @@ const getAggregatedData = (lat: number, lon: number) => {
         hourly,
         daily,
         todaySources,
+        aiSummary,
+        fetchedAt,
       };
     },
-    [`weather-${lat.toFixed(3)}-${lon.toFixed(3)}`],
-    { revalidate: 900 },
-  )();
-};
+    [weatherCacheKey(lat, lon)],
+    { revalidate: WEATHER_TTL_SECONDS },
+  );
+
+  const data = await load();
+  return { ...data, cacheHit };
+}
 
 export async function GET(
   _request: Request,
@@ -63,9 +77,10 @@ export async function GET(
       hourly,
       daily,
       todaySources,
+      aiSummary,
+      fetchedAt,
+      cacheHit,
     } = await getAggregatedData(lat, lon);
-
-    const aiSummary = await generateSummary(current);
 
     // Determina numele locatiei
     const isNadlac =
@@ -84,6 +99,7 @@ export async function GET(
       timestamp: new Date().toLocaleString("sv-SE", {
         timeZone: "Europe/Bucharest",
       }),
+      fetched_at: fetchedAt,
       current,
       forecast_hourly: hourly,
       forecast_7days: daily,
@@ -92,7 +108,7 @@ export async function GET(
       agreement,
       aggregated_confidence: avgConfidence,
       ai_summary: aiSummary,
-      cache_hit: true,
+      cache_hit: cacheHit,
     };
 
     return NextResponse.json(response);

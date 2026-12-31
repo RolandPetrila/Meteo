@@ -1,6 +1,6 @@
 "use client";
 
-import { translateCondition } from "@/lib/utils";
+import { getWindDirection, translateCondition } from "@/lib/utils";
 import type {
   CurrentWeather,
   AISummary,
@@ -88,7 +88,10 @@ export default function WeatherCard({
             </div>
             <div className="flex items-center gap-1.5">
               <span>💨</span>
-              <span className="tabular-nums">{current.wind_speed} km/h</span>
+              <span className="tabular-nums">
+                {current.wind_speed} km/h{" "}
+                {getWindDirection(current.wind_direction)}
+              </span>
             </div>
             {current.precipitation > 0 && (
               <div className="flex items-center gap-1.5">

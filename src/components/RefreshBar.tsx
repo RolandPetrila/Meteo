@@ -36,7 +36,9 @@ export default function RefreshBar({
   return (
     <div className="mx-4 mt-4 mb-6">
       <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mb-1.5">
-        <span>{lastUpdated ? timeText : "Se încarcă..."}</span>
+        <span>
+          {lastUpdated ? `Date meteo: ${timeText}` : "Se încarcă..."}
+        </span>
         <button
           onClick={onRefresh}
           disabled={loading}

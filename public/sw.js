@@ -1,4 +1,5 @@
-const CACHE_NAME = "meteo-v1";
+// La modificarea acestui fisier, creste versiunea: cache-ul vechi se sterge la activare.
+const CACHE_NAME = "meteo-v2";
 const STATIC_ASSETS = ["/", "/manifest.json"];
 
 // Install: cache app shell
@@ -21,22 +22,29 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Fetch: network-first for API, cache-first for static
+function networkFirst(request) {
+  return fetch(request)
+    .then((response) => {
+      if (response.ok) {
+        const clone = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+      }
+      return response;
+    })
+    .catch(() =>
+      caches.match(request).then((cached) => cached || Response.error())
+    );
+}
+
+// Fetch: network-first pentru API si pentru pagina, cache-first pentru restul
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // API calls: network first, fallback to cache
-  if (url.pathname.startsWith("/api")) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-          return response;
-        })
-        .catch(() => caches.match(request))
-    );
+  // Pagina (HTML) trebuie luata din retea: servita din cache, telefonul ar ramane
+  // pe versiunea veche a aplicatiei dupa fiecare publicare.
+  if (url.pathname.startsWith("/api") || request.mode === "navigate") {
+    event.respondWith(networkFirst(request));
     return;
   }
 

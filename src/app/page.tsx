@@ -51,6 +51,7 @@ export default function Home() {
         gpsLoading={gpsLoading}
         confidence={data?.aggregated_confidence || 0}
         gpsError={gpsError}
+        current={data?.current}
       />
 
       <div className="mx-4 mt-3">

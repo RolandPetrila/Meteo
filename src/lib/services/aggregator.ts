@@ -126,6 +126,33 @@ export function weightedAverage(
     : Math.round((weightedSum / totalWeight) * 10) / 10;
 }
 
+/**
+ * Media ponderata a unor directii in grade (0-360), prin vectori sin/cos.
+ * Media aritmetica e gresita la unghiuri: intre 350° si 10° ar da 180° (sud)
+ * in loc de 0° (nord).
+ */
+export function circularMean(
+  degrees: Record<string, number>,
+  confidence: Record<string, number>,
+): number {
+  let x = 0;
+  let y = 0;
+  let totalWeight = 0;
+  for (const [name, deg] of Object.entries(degrees)) {
+    const w = confidence[name] || 50;
+    const rad = (deg * Math.PI) / 180;
+    x += Math.cos(rad) * w;
+    y += Math.sin(rad) * w;
+    totalWeight += w;
+  }
+  if (totalWeight === 0) return 0;
+  // Directii opuse care se anuleaza: media nu are sens, ramane prima sursa
+  if (Math.hypot(x, y) / totalWeight < 0.01) {
+    return Object.values(degrees)[0];
+  }
+  return (Math.round((Math.atan2(y, x) * 180) / Math.PI) + 360) % 360;
+}
+
 export function majorityCondition(conditions: Record<string, string>): string {
   const counts: Record<string, number> = {};
   for (const c of Object.values(conditions)) {
@@ -160,6 +187,7 @@ export async function aggregateCurrent(
   const sourceConditions: Record<string, string> = {};
   const sourceHumidity: Record<string, number> = {};
   const sourceWind: Record<string, number> = {};
+  const sourceWindDir: Record<string, number> = {};
 
   for (const r of results) {
     if (r.ok && r.data) {
@@ -168,7 +196,13 @@ export async function aggregateCurrent(
       sourceConditions[r.name] = d.condition;
       sourceHumidity[r.name] = d.humidity;
       sourceWind[r.name] = d.wind_speed;
+      sourceWindDir[r.name] = d.wind_direction;
     }
+  }
+
+  // Fara nicio sursa, mediile ar da 0°C, afisat ca temperatura reala
+  if (Object.keys(sourceTemps).length === 0) {
+    throw new Error("Nicio sursă meteo nu a răspuns");
   }
 
   const confidence = calculateConfidence(sourceTemps);
@@ -189,11 +223,9 @@ export async function aggregateCurrent(
   });
 
   const condition = majorityCondition(sourceConditions);
-  let windDir = 0;
   let precip = 0;
   for (const r of results) {
     if (r.ok && r.data) {
-      windDir = (r.data as CurrentData).wind_direction;
       precip = (r.data as CurrentData).precipitation;
       break;
     }
@@ -210,7 +242,7 @@ export async function aggregateCurrent(
       ),
     ),
     wind_speed: Math.round(weightedAverage(sourceWind, confidence) * 10) / 10,
-    wind_direction: windDir,
+    wind_direction: circularMean(sourceWindDir, confidence),
     precipitation: precip,
     condition,
     condition_icon: getConditionIcon(condition),
