@@ -1,14 +1,14 @@
-# Checkpoint Proiect Meteo - 2026-06-20
+# Checkpoint Proiect Meteo - 2026-12-31
 
 ## Status: LIVE SI FUNCTIONAL — 4 surse meteo + Gemini AI + suita de teste + CI
 
 ## Link acces: https://meteo-ten-mu.vercel.app
 
-## Ultimul commit: `2b73846` — ci: pre-commit hook (husky) + vercel build ruleaza testele
+## In lucru: branch `fix/date-proaspete-ai-widget` (vezi `PLAN_reparatii_2026-12-31.md`) — nepublicat pe `main`
 
 ## Stack
 
-Next.js 14 (App Router) · TypeScript · Tailwind · React 18 · Recharts (grafice, lazy) · Leaflet (harta, lazy) · Serwist (PWA) · Vitest (teste) · Husky (pre-commit). Hosting: Vercel (gratuit). Cache in-memory 15 min.
+Next.js 14 (App Router) · TypeScript · Tailwind · React 18 · Recharts (grafice, lazy) · Leaflet (harta, lazy) · Serwist (PWA) · Vitest (teste) · Husky (pre-commit). Hosting: Vercel (gratuit). Cache 15 min (`unstable_cache`).
 
 ## Ce e gata (cumulativ)
 
@@ -27,6 +27,15 @@ Next.js 14 (App Router) · TypeScript · Tailwind · React 18 · Recharts (grafi
 - [x] **CI** (commit 2b73846): pre-commit husky ruleaza `npm test`; build Vercel = `vitest run && next build`
 - [x] **Lazy load** Recharts (`TemperatureChart`) si Leaflet (`MapContent`) via `next/dynamic`
 - [x] Skeletons de incarcare (component `Skeleton`)
+
+## Pe branch, nepublicat inca (2026-12-31)
+
+- [x] Rezumat AI: `gemini-2.0-flash` a fost retras de Google (404) → `gemini-3.5-flash-lite`; erorile apar in log; rezumatul e in cache
+- [x] Date vechi la prima deschidere dupa pauza: rezolvat; ecranul arata varsta reala a datelor
+- [x] Service worker v2: aplicatia instalata primeste versiunile noi
+- [x] Widget rapid: temperatura + conditia in antetul fix
+- [x] Vant: medie circulara + directia afisata pe card
+- [x] 62 teste, 4 fisiere
 
 ## Componente (src/components)
 
@@ -51,14 +60,15 @@ tabs/: HourlyTab · SevenDayTab · ComparisonTab · MapTab · MapContent · Temp
 ## Mentenanta deps — 2026-06-20
 
 - `npm update` + `npm audit fix` aplicate (vitest 4.1.9, postcss/serwist/autoprefixer la zi).
-- **2 advisory-uri RAMASE in Next.js 14.2.35** (DoS image optimizer, SSRF, cache poisoning, XSS RSC, request smuggling + postcss tranzitiv). Fix doar prin **Next 16** (major, breaking) — NEAPLICAT, contrazice decizia "Next 14". Decizie de securitate de luat separat (vezi mai jos).
+- **La 2026-06-20: 2 advisory-uri RAMASE in Next.js 14.2.35** (DoS image optimizer, SSRF, cache poisoning, XSS RSC, request smuggling + postcss tranzitiv). Fix doar prin **Next 16** (major, breaking) — NEAPLICAT, contrazice decizia "Next 14". Decizie de securitate de luat separat (vezi mai jos).
+- **La 2026-12-31:** `npm audit` raporteaza 19 pachete vulnerabile (2 critice: `next`, `vite`). ADR 0001 trebuie reevaluat.
 
 ## Imbunatatiri viitoare
 
 - [ ] **DECIZIE SECURITATE:** upgrade Next 14 → 15/16 pentru advisory-urile de framework (necesita si React 19, retestare PWA/recharts/leaflet) SAU ramanere pe 14 cu risc acceptat
-- [ ] Widget rapid — temp + conditia vizibile fara scroll
-- [ ] Notificari meteo push (furtuna/ploaie)
-- [ ] Wind direction: medie circulara (sin/cos) multi-sursa — acum ia valoarea dintr-o singura sursa (`aggregator.ts:192`)
+- [ ] Notificari meteo push (furtuna/ploaie) — cer o decizie: unde se tin abonarile si cine verifica periodic vremea
+- [ ] **Alerte gresite:** `WeatherAlert.tsx` ia primele 6/12 ore din lista, care incepe la 00:00, nu de la ora curenta. La fel graficul „urmatoarele 24h”
+- [ ] Adaptoarele Open-Meteo/ECMWF nu verifica raspunsul de eroare: campurile lipsa devin 0°C si intra in medie
 - [x] ~~Design modern/aerisit~~ — FACUT
 - [x] ~~Zero teste automate~~ — FACUT (46 teste)
 - [x] ~~Dynamic import Recharts~~ — FACUT

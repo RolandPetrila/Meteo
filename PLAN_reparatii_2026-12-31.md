@@ -1,0 +1,46 @@
+# PLAN — reparații și îmbunătățiri (2026-12-31)
+
+**Status:** IN_PROGRESS · **Branch:** `fix/date-proaspete-ai-widget` · **Confirmat:** cele 3 puncte propuse la `/onboard`
+
+## Reguli de siguranță
+
+- Lucrul se face pe branch separat; `main` = site-ul live, se atinge doar cu acord explicit.
+- Next.js rămâne pe versiunea 14 (ADR 0001).
+- Buget 0 RON. Nicio cheie API în cod, în chat sau în git (repo-ul este public).
+
+## 1. Reparații
+
+- [x] Rezumat AI: model Gemini retras → model activ; eroarea se scrie în log, nu se ascunde
+- [x] Rezumatul AI intră în cache (un apel la 15 minute per locație, nu la fiecare cerere)
+- [x] Date vechi după pauză: cache pe intervale de 15 minute, fără servire de date expirate
+- [x] Ecranul arată vârsta reală a datelor (`fetched_at`), nu ora încărcării
+- [x] Reîmprospătare când aplicația revine din fundal cu date mai vechi de 15 minute
+- [x] Dacă nicio sursă nu răspunde: eroare, nu „0°C”
+- [x] Service worker: aplicația instalată pe telefon primește versiunile noi
+
+## 2. Documentare
+
+- [x] `CLAUDE.md` per-proiect
+- [x] `CHECKPOINT.md` adus la zi
+- [x] Memoria proiectului corectată (Railway, repo public, Gemini)
+
+## 3. Îmbunătățiri
+
+- [x] Widget rapid: temperatura și condiția, mereu vizibile în antetul fix
+- [x] Direcția vântului: medie circulară din toate sursele, afișată pe card
+- [ ] Notificări push — NU se implementează acum: cere o decizie (stocare abonări + verificare periodică)
+
+## Verificare
+
+- [x] Teste Vitest, verificare de tipuri, build de producție
+- [x] Test în browser la 360 px și 320 px, temă deschisă și închisă
+- [ ] Test pe versiunea de previzualizare Vercel
+- [ ] Publicare pe `main` — doar după acord
+
+## Jurnal
+
+- 2026-12-31: bază de pornire 46/46 teste trecute, tipuri fără erori.
+- 2026-12-31: `gemini-2.0-flash` răspunde 404 „no longer available”; `gemini-3.5-flash-lite` răspunde în ~1 s.
+- 2026-12-31: 62/62 teste, tipuri fără erori, build reușit.
+- 2026-12-31: ceas simulat (+16 min, +10 ore) — prima deschidere primește date noi de fiecare dată.
+- 2026-12-31: service worker — cel vechi ținea aplicația pe versiunea veche la nesfârșit; cel nou trece pe versiunea nouă și merge fără internet.
