@@ -99,7 +99,7 @@ export default function Header({
                 <span className="text-lg mr-1">{current.condition_icon}</span>
                 {Math.round(current.temperature)}°
               </p>
-              <p className="mt-1 text-xs leading-tight text-gray-500 dark:text-gray-400 truncate max-w-[88px] sm:max-w-none">
+              <p className="mt-1 text-xs leading-tight text-gray-500 dark:text-gray-400 truncate max-w-[88px] sm:max-w-none max-[359px]:hidden">
                 {translateCondition(current.condition)}
               </p>
             </div>

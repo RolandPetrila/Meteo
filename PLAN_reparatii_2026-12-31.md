@@ -45,6 +45,6 @@
 - 2026-12-31: `gemini-2.0-flash` răspunde 404 „no longer available”; `gemini-3.5-flash-lite` răspunde în ~1 s.
 - 2026-12-31: 62/62 teste, tipuri fără erori, build reușit.
 - 2026-12-31: ceas simulat (+16 min, +10 ore) — prima deschidere primește date noi de fiecare dată.
-- 2026-12-31: service worker — cel vechi ținea aplicația pe versiunea veche la nesfârșit; cel nou trece pe versiunea nouă și merge fără internet.
+- 2026-12-31: service worker — cel vechi ținea aplicația pe versiunea veche la nesfârșit; cel nou aduce fiecare publicare de la prima deschidere și merge fără internet. Trecerea de la cel vechi la cel nou nu e imediată: la test, 4 deschideri rapide au mai arătat versiunea veche.
 - 2026-12-31: previzualizare Vercel — Open-Meteo și ECMWF au răspuns 429 (limită zilnică) și intrau în medie ca 0°C; reparat, 64/64 teste.
 - 2026-12-31: previzualizare Vercel — Gemini răspunde 402 RESOURCE_EXHAUSTED: cheia nu mai are credit. Codul merge local cu altă cheie.
