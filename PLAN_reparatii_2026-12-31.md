@@ -1,6 +1,6 @@
 # PLAN — reparații și îmbunătățiri (2026-12-31)
 
-**Status:** IN_PROGRESS · **Branch:** `fix/date-proaspete-ai-widget` · **Confirmat:** cele 3 puncte propuse la `/onboard`
+**Status:** publicat pe `main`; deschise: cheia Gemini din Vercel și decizia despre notificări push · **Confirmat:** cele 3 puncte propuse la `/onboard`
 
 ## Reguli de siguranță
 
@@ -37,7 +37,8 @@
 - [x] Teste Vitest, verificare de tipuri, build de producție
 - [x] Test în browser la 360 px și 320 px, temă deschisă și închisă
 - [x] Test pe versiunea de previzualizare Vercel
-- [ ] Publicare pe `main` — doar după acord
+- [x] Publicare pe `main` — cu acord, 2026-12-31
+- [x] iPhone și Android: test cu motorul Safari (iPhone 15, iPhone SE) și Chrome (Pixel 7)
 
 ## Jurnal
 

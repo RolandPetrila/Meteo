@@ -4,8 +4,27 @@ import { useState } from "react";
 import { usePWA } from "@/hooks/usePWA";
 
 export default function InstallPrompt() {
-  const { canInstall, promptInstall } = usePWA();
+  const { canInstall, promptInstall, showIOSHint, dismissIOSHint } = usePWA();
   const [dismissed, setDismissed] = useState(false);
+
+  if (showIOSHint) {
+    return (
+      <div className="mx-4 mt-3 p-3 rounded-2xl bg-gradient-to-r from-primary-500/10 to-primary-600/10 dark:from-primary-500/20 dark:to-primary-600/20 border border-primary-500/20 flex items-center justify-between gap-3">
+        <span className="text-xl flex-shrink-0">📱</span>
+        <p className="text-sm text-gray-700 dark:text-gray-300 min-w-0">
+          Instalează aplicația pe iPhone: în Safari, apasă <b>Partajați</b>,
+          apoi <b>Adăugați la ecranul principal</b>.
+        </p>
+        <button
+          onClick={dismissIOSHint}
+          aria-label="Închide indiciul de instalare"
+          className="px-3 py-1.5 rounded-lg bg-primary-500 text-white text-xs font-medium flex-shrink-0"
+        >
+          OK
+        </button>
+      </div>
+    );
+  }
 
   if (!canInstall || dismissed) return null;
 

@@ -4,7 +4,7 @@
 
 ## Link acces: https://meteo-ten-mu.vercel.app
 
-## In lucru: branch `fix/date-proaspete-ai-widget` (vezi `PLAN_reparatii_2026-12-31.md`) — nepublicat pe `main`
+## Ultima publicare: 2026-12-31 (detalii in `PLAN_reparatii_2026-12-31.md`)
 
 ## Stack
 
@@ -28,7 +28,7 @@ Next.js 14 (App Router) · TypeScript · Tailwind · React 18 · Recharts (grafi
 - [x] **Lazy load** Recharts (`TemperatureChart`) si Leaflet (`MapContent`) via `next/dynamic`
 - [x] Skeletons de incarcare (component `Skeleton`)
 
-## Pe branch, nepublicat inca (2026-12-31)
+## Publicat pe 2026-12-31
 
 - [x] Rezumat AI: `gemini-2.0-flash` a fost retras de Google (404) → `gemini-3.5-flash-lite`; erorile apar in log; rezumatul e in cache
 - [x] Date vechi la prima deschidere dupa pauza: rezolvat; ecranul arata varsta reala a datelor
@@ -36,9 +36,10 @@ Next.js 14 (App Router) · TypeScript · Tailwind · React 18 · Recharts (grafi
 - [x] Widget rapid: temperatura + conditia in antetul fix
 - [x] Vant: medie circulara + directia afisata pe card (ascunsa cand sursele se contrazic)
 - [x] Sursa care raspunde cu eroare e exclusa din medie (inainte intra ca 0°C / 0% / senin)
-- [x] 65 teste, 4 fisiere
+- [x] iPhone: indiciu de instalare, icoana proprie, camp de cautare fara zoom, bara de stare lizibila, spatiu pentru bara de jos
+- [x] 65 teste, 4 fisiere; verificat cu motorul Safari (WebKit 27.2) si Chrome pe profil Pixel 7, nu pe telefoane reale
 
-**De facut inainte ca rezumatul AI sa mearga:** cheia `GOOGLE_API_KEY` de pe Vercel nu mai are credit (HTTP 402, confirmat in logul de previzualizare). Trebuie inlocuita in setarile Vercel.
+**De facut ca rezumatul AI sa mearga:** cheia `GOOGLE_API_KEY` de pe Vercel nu mai are credit (HTTP 402, confirmat in logul de previzualizare). Trebuie inlocuita in setarile Vercel.
 
 ## Componente (src/components)
 

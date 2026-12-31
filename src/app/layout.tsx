@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
-    statusBarStyle: "black-translucent",
+    // "black-translucent" pune text alb peste antet: ora si bateria nu se vad pe tema deschisa
+    statusBarStyle: "default",
     title: "Meteo",
   },
 };
@@ -36,7 +37,7 @@ export default function RootLayout({
     <html lang="ro" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/icons/icon-192.png" />
-        <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
       </head>
       <body className="min-h-screen safe-bottom relative">
         <ThemeProvider>
