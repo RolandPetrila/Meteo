@@ -1,10 +1,10 @@
-# Checkpoint Proiect Meteo - 2026-12-31
+# Checkpoint Proiect Meteo - 2027-01-01
 
 ## Status: LIVE SI FUNCTIONAL — 4 surse meteo + Gemini AI + suita de teste + CI
 
 ## Link acces: https://meteo-ten-mu.vercel.app
 
-## Ultima publicare: 2026-12-31 (detalii in `PLAN_reparatii_2026-12-31.md`)
+## Ultima publicare: 2027-01-01 (detalii in `PLAN_reparatii_2026-12-31.md`)
 
 ## Stack
 
@@ -39,6 +39,13 @@ Next.js 14 (App Router) · TypeScript · Tailwind · React 18 · Recharts (grafi
 - [x] iPhone: indiciu de instalare, icoana proprie, camp de cautare fara zoom, bara de stare lizibila, spatiu pentru bara de jos
 - [x] 65 teste, 4 fisiere; verificat cu motorul Safari (WebKit 27.2) si Chrome pe profil Pixel 7, nu pe telefoane reale
 
+## Publicat pe 2027-01-01
+
+- [x] Alertele de furtuna, ploaie, ninsoare si schimbare de temperatura se calculeaza de la ora curenta (inainte: de la 00:00)
+- [x] Graficul „urmatoarele 24h” porneste de la ora curenta
+- [x] Ninsoarea grauntoasa (cod WMO 77) nu mai da alerta de furtuna; zapada nu mai e socotita ploaie
+- [x] 79 teste, 5 fisiere
+
 **De facut ca rezumatul AI sa mearga:** cheia `GOOGLE_API_KEY` de pe Vercel nu mai are credit (HTTP 402, confirmat in logul de previzualizare). Trebuie inlocuita in setarile Vercel.
 
 ## Componente (src/components)
@@ -71,7 +78,6 @@ tabs/: HourlyTab · SevenDayTab · ComparisonTab · MapTab · MapContent · Temp
 
 - [ ] **DECIZIE SECURITATE:** upgrade Next 14 → 15/16 pentru advisory-urile de framework (necesita si React 19, retestare PWA/recharts/leaflet) SAU ramanere pe 14 cu risc acceptat
 - [ ] Notificari meteo push (furtuna/ploaie) — cer o decizie: unde se tin abonarile si cine verifica periodic vremea
-- [ ] **Alerte gresite:** `WeatherAlert.tsx` ia primele 6/12 ore din lista, care incepe la 00:00, nu de la ora curenta. La fel graficul „urmatoarele 24h”
 - [ ] Open-Meteo si ECMWF refuza uneori cererile de pe Vercel (429, limita zilnica). Atunci raman 2 surse, iar prognoza e mai scurta
 - [x] ~~Design modern/aerisit~~ — FACUT
 - [x] ~~Zero teste automate~~ — FACUT (46 teste)

@@ -19,6 +19,7 @@
 - [x] Sursa care răspunde cu eroare e exclusă din medie, nu socotită cu 0°C (găsit la testul pe Vercel)
 - [ ] Cheia Gemini de pe Vercel: fără credit (402) — se schimbă doar cu acord
 - [x] Service worker: aplicația instalată pe telefon primește versiunile noi
+- [x] Alertele și graficul pornesc de la ora curentă, nu de la 00:00 (2027-01-01)
 
 ## 2. Documentare
 
@@ -50,3 +51,4 @@
 - 2026-12-31: previzualizare Vercel — Open-Meteo și ECMWF au răspuns 429 (limită zilnică) și intrau în medie ca 0°C; reparat, 64/64 teste.
 - 2026-12-31: previzualizare Vercel — Gemini răspunde 402 RESOURCE_EXHAUSTED: cheia nu mai are credit. Codul merge local cu altă cheie.
 - 2026-12-31: previzualizare Vercel, 2 surse cu vânt din direcții opuse → medie fără sens (332°); direcția se ascunde când sursele se contrazic. 65/65 teste.
+- 2027-01-01: alertele luau primele 6/12 rânduri din listă, care începe la 00:00. La test cu date simulate, versiunea veche anunța la 15:29 furtuna de la 02:00 și o rata pe cea de la 18:00; cea nouă face invers. 79/79 teste, și în fusul UTC.

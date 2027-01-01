@@ -8,6 +8,7 @@ import {
   getDayNameRo,
   requireTemperature,
 } from "./base";
+import { bucharestTimestamp } from "@/lib/utils";
 
 const BASE_URL = "https://api.openweathermap.org/data/2.5";
 const TIMEOUT = 15000;
@@ -94,7 +95,7 @@ export class OpenWeatherSource implements WeatherSource {
             minute: "2-digit",
             timeZone: "Europe/Bucharest",
           }),
-          timestamp: dt.toISOString(),
+          timestamp: bucharestTimestamp(dt.getTime()),
           temperature: main?.temp ?? 0,
           humidity: main?.humidity ?? 0,
           wind_speed: Math.round((wind?.speed ?? 0) * 3.6 * 10) / 10,

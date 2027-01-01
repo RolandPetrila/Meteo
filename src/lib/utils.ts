@@ -27,6 +27,18 @@ export function formatDate(isoString: string): string {
   }
 }
 
+/**
+ * Ora Romaniei ca "2027-01-01T15:00", formatul tuturor prognozelor orare.
+ * Textele in acest format se compara direct intre ele, fara new Date(), care
+ * le-ar citi in fusul orar al telefonului.
+ */
+export function bucharestTimestamp(ms: number): string {
+  return new Date(ms)
+    .toLocaleString("sv-SE", { timeZone: "Europe/Bucharest" })
+    .replace(" ", "T")
+    .slice(0, 16);
+}
+
 export function translateCondition(condition: string): string {
   return CONDITION_LABELS[condition] || condition.replace(/_/g, " ");
 }

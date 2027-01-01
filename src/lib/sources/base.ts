@@ -19,7 +19,7 @@ export const WMO_CONDITIONS: Record<number, string> = {
   71: "ninsoare_usoara",
   73: "ninsoare_moderata",
   75: "ninsoare_puternica",
-  77: "grindina",
+  77: "ninsoare_usoara", // "snow grains": ninsoare grauntoasa, nu grindina
   80: "averse_usoare",
   81: "averse_moderate",
   82: "averse_puternice",
@@ -47,7 +47,6 @@ export const CONDITION_ICONS: Record<string, string> = {
   ninsoare_usoara: "🌨️",
   ninsoare_moderata: "❄️",
   ninsoare_puternica: "❄️",
-  grindina: "🌨️",
   averse_usoare: "🌦️",
   averse_moderate: "🌧️",
   averse_puternice: "⛈️",

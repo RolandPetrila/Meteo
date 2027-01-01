@@ -7,6 +7,7 @@ import {
   getConditionIcon,
   getDayNameRo,
 } from "./base";
+import { bucharestTimestamp } from "@/lib/utils";
 
 const BASE_URL = "https://api.weatherapi.com/v1";
 const TIMEOUT = 15000;
@@ -105,7 +106,7 @@ export class WeatherAPISource implements WeatherSource {
     const params = new URLSearchParams({
       key: this.apiKey,
       q: `${lat},${lon}`,
-      days: "1",
+      days: "2", // seara, ziua curenta nu mai acopera urmatoarele 12 ore
       aqi: "no",
     });
 
@@ -118,12 +119,10 @@ export class WeatherAPISource implements WeatherSource {
     for (const day of data.forecast?.forecastday || []) {
       for (const h of day.hour || []) {
         const condition = mapCondition(h.condition.text);
-        const timeStr: string = h.time;
+        const timestamp = bucharestTimestamp(h.time_epoch * 1000);
         results.push({
-          hour: timeStr.includes(" ")
-            ? timeStr.split(" ")[1].slice(0, 5)
-            : timeStr,
-          timestamp: timeStr,
+          hour: timestamp.slice(11),
+          timestamp,
           temperature: h.temp_c,
           humidity: h.humidity,
           wind_speed: h.wind_kph,
@@ -132,7 +131,7 @@ export class WeatherAPISource implements WeatherSource {
         });
       }
     }
-    return results.slice(0, 24);
+    return results;
   }
 
   async fetchDaily(lat: number, lon: number): Promise<DailyData[]> {

@@ -29,6 +29,7 @@ Local, fără `OPENWEATHER_API_KEY` și `WEATHERAPI_KEY`, merg doar Open-Meteo �
 - `src/lib/sources/` — câte un adaptor pentru fiecare sursă meteo
 - `src/lib/services/aggregator.ts` — medii ponderate după încredere
 - `src/lib/services/ai-summary.ts` — Gemini, apoi OpenAI, apoi text-șablon
+- `src/lib/alerts.ts` — alertele din aplicație și orele graficului
 - `src/hooks/useWeather.ts` — încărcare și reîmprospătare în browser
 - `public/sw.js` — service worker scris manual (nu e generat de Serwist)
 
@@ -41,4 +42,5 @@ Local, fără `OPENWEATHER_API_KEY` și `WEATHERAPI_KEY`, merg doar Open-Meteo �
 - **Modelele Gemini se retrag periodic.** Dacă rezumatul arată ca „Cer noros, 10°C. Umiditate 67%, vânt 27 km/h.”, e textul-șablon: caută `Gemini` în logurile Vercel. Modelul se schimbă din variabila `GEMINI_MODEL`, fără cod.
 - **O sursă care eșuează trebuie să arunce eroare** (`fetchSourceJson`), nu să întoarcă valori implicite: 0 ar intra în medie ca temperatură reală.
 - **Open-Meteo și ECMWF** refuză uneori cererile de pe Vercel cu 429 (limita zilnică); motivul apare în log ca `Sursa …`.
+- **Prognoza orară începe la 00:00**, nu la ora curentă, și poate avea pași de 3 ore. Pentru „următoarele N ore” folosește `hoursAhead`, nu `slice`. Orice sursă scrie `timestamp` cu `bucharestTimestamp`.
 - **Direcția vântului** se mediază cu `circularMean`; media aritmetică e greșită la unghiuri. `null` înseamnă că sursele se contrazic și direcția nu se afișează.
