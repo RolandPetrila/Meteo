@@ -6,6 +6,14 @@
 
 ## Ultima publicare: 2027-01-01 (detalii in `PLAN_reparatii_2026-12-31.md`)
 
+## Urmatorul pas
+
+1. **Securitate Next.js (propus, asteapta acordul proprietarului):** analiza fara modificari — cele 3 advisory-uri critice afecteaza aplicatia? Apoi decizie: ramanem pe 14 sau actualizam.
+2. **Cheia Gemini (de facut de proprietar):** `GOOGLE_API_KEY` din Vercel nu are credit, deci apare textul-sablon.
+3. **Notificari push:** cer o decizie (vezi „Imbunatatiri viitoare”).
+
+Defect minor cunoscut: daca harta e inchisa in mai putin de ~0,5 s, `MapContent.tsx` adauga stratul radar pe o harta deja stearsa. Eroarea apare doar in consola.
+
 ## Stack
 
 Next.js 14 (App Router) · TypeScript · Tailwind · React 18 · Recharts (grafice, lazy) · Leaflet (harta, lazy) · Serwist (PWA) · Vitest (teste) · Husky (pre-commit). Hosting: Vercel (gratuit). Cache 15 min (`unstable_cache`).

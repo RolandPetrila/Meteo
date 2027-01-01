@@ -3,6 +3,12 @@
 Aplicație meteo în română, gândită pentru telefon (PWA), care combină 4 surse și arată cât de sigură e prognoza.
 Live: https://meteo-ten-mu.vercel.app · Starea la zi: `CHECKPOINT.md` · Decizii: `docs/decisions/`
 
+## La start de sesiune nouă
+
+1. `CHECKPOINT.md`: starea la zi și secțiunea „Urmatorul pas”.
+2. `PLAN_reparatii_2026-12-31.md`: ce s-a făcut și ce a rămas deschis.
+3. `/checkpoint restore`: contextul complet al ultimei sesiuni (doar pe laptopul proprietarului).
+
 ## Constrângeri
 
 - **Buget 0 RON:** doar servicii gratuite. Găzduire doar pe Vercel.
